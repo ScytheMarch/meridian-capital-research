@@ -13,8 +13,12 @@
  * 24-hour cache on companyfacts blobs keeps us orders of magnitude below that.
  */
 
+// SEC rejects User-Agents that look like placeholders (`example.com`,
+// `test`, etc.) with 403. Use a real contact address as the default so the
+// client works out-of-the-box on hosts (Render, Vercel) where the
+// SEC_EDGAR_USER_AGENT env var hasn't been configured yet.
 const DEFAULT_USER_AGENT =
-  "Meridian Cap Research (student project) research@meridian-cap.example.com";
+  "Cash Cosby (Meridian Capital Research student project) cosbycash@icloud.com";
 
 function getUserAgent(): string {
   return process.env.SEC_EDGAR_USER_AGENT ?? DEFAULT_USER_AGENT;

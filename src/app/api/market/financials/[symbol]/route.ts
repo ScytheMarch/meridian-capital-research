@@ -33,14 +33,26 @@ export async function GET(
     `financials:${sym}`,
     "FUNDAMENTALS",
     async () => {
-      const summary = await getYahoo().quoteSummary(sym, {
-        modules: [
-          "incomeStatementHistory",
-          "financialData",
-          "defaultKeyStatistics",
-        ],
-      });
-      const yahooRows = mapFinancials(summary);
+      // Yahoo deprecated `incomeStatementHistory` in Nov 2024 (returns zeros
+      // for grossProfit/operatingIncome/EBITDA). The replacement is
+      // `fundamentalsTimeSeries`, which still serves real per-year values.
+      const [summary, timeSeriesRows] = await Promise.all([
+        getYahoo().quoteSummary(sym, {
+          modules: ["financialData", "defaultKeyStatistics"],
+        }),
+        getYahoo()
+          .fundamentalsTimeSeries(
+            sym,
+            {
+              period1: "2020-01-01",
+              type: "annual",
+              module: "financials",
+            } as any,
+            { validateResult: false } as any,
+          )
+          .catch(() => [] as any[]),
+      ]);
+      const yahooRows = mapFinancials(summary, timeSeriesRows as any[]);
 
       // Always try SEC — a row-level merge can fill Yahoo's zero cells even
       // when Yahoo produces some rows. For non-US tickers `loadSecFacts`

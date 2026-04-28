@@ -218,36 +218,73 @@ function ratio(a: number, b: number): number {
   return b === 0 ? 0 : a / b;
 }
 
-export function mapFinancials(summary: any): FinancialStatement[] {
-  const rows: any[] = summary?.incomeStatementHistory?.incomeStatementHistory ?? [];
-  if (!Array.isArray(rows)) return [];
+/**
+ * Map Yahoo's `fundamentalsTimeSeries` annual rows into our FinancialStatement
+ * shape. Yahoo deprecated the per-row fields on `incomeStatementHistory` in
+ * Nov 2024 — `costOfRevenue`, `grossProfit`, `operatingIncome`, and `ebit`
+ * now arrive as zero or null on that legacy module. `fundamentalsTimeSeries`
+ * publishes the same data as a real time series with all fields populated:
+ * five years of revenue, gross profit, operating income, EBITDA, EPS, etc.
+ *
+ * Quirk: a handful of fields in the time-series payload arrive in UPPERCASE
+ * (`EBIT`, `EBITDA`) rather than camelCase. The `firstNum` helper checks both
+ * conventions plus a `normalizedEBITDA` fallback.
+ *
+ * `summary` (the regular quoteSummary response) is still passed in for the
+ * cross-statement ratios (ROE, ROA, D/E, current ratio, FCF) which only
+ * publish a single TTM value via `financialData`.
+ */
+export function mapFinancials(
+  summary: any,
+  timeSeriesRows?: any[],
+): FinancialStatement[] {
+  const rows: any[] = Array.isArray(timeSeriesRows) ? timeSeriesRows : [];
 
-  // These cross-statement metrics come from financialData / defaultKeyStatistics;
-  // we surface the most recent TTM value and fill older rows with the same value
-  // since Yahoo doesn't publish historical series for these.
+  // Cross-statement metrics from financialData are TTM only; we backfill all
+  // historical rows with the same value because Yahoo doesn't publish a
+  // historical series for these ratios.
   const fin = summary?.financialData ?? {};
-  const keyStats = summary?.defaultKeyStatistics ?? {};
+
+  if (rows.length === 0) {
+    return [];
+  }
+
+  /** Pick the first defined-and-finite numeric value from a list of keys. */
+  const firstNum = (r: any, keys: string[], fallback = 0): number => {
+    for (const k of keys) {
+      const v = r?.[k];
+      if (typeof v === "number" && Number.isFinite(v)) return v;
+    }
+    return fallback;
+  };
 
   return rows.map((r) => {
-    const revenue = num(r?.totalRevenue);
-    const costOfRevenue = num(r?.costOfRevenue);
-    const grossProfit = num(r?.grossProfit, revenue - costOfRevenue);
-    const operatingIncome = num(
-      r?.operatingIncome ?? r?.ebit,
-      grossProfit - num(r?.totalOperatingExpenses),
+    const revenue = firstNum(r, ["totalRevenue", "operatingRevenue"]);
+    const costOfRevenue = firstNum(r, ["costOfRevenue", "reconciledCostOfRevenue"]);
+    const grossProfit = firstNum(r, ["grossProfit"], revenue - costOfRevenue);
+    const operatingIncome = firstNum(
+      r,
+      ["operatingIncome", "totalOperatingIncomeAsReported", "EBIT", "ebit"],
+      grossProfit - firstNum(r, ["operatingExpense", "totalExpenses"]),
     );
-    const netIncome = num(r?.netIncome);
+    const netIncome = firstNum(r, [
+      "netIncome",
+      "netIncomeCommonStockholders",
+      "netIncomeContinuousOperations",
+    ]);
+    const eps = firstNum(r, ["dilutedEPS", "basicEPS"]);
+    const ebitda = firstNum(r, ["EBITDA", "ebitda", "normalizedEBITDA"], 0);
 
     return {
-      date: toDateString(r?.endDate),
-      period: periodLabel(r?.endDate),
+      date: toDateString(r?.date),
+      period: periodLabel(r?.date),
       revenue,
       costOfRevenue,
       grossProfit,
       operatingIncome,
       netIncome,
-      eps: num(keyStats?.trailingEps),
-      ebitda: num(fin?.ebitda),
+      eps,
+      ebitda,
       operatingMargin: ratio(operatingIncome, revenue),
       netMargin: ratio(netIncome, revenue),
       roe: num(fin?.returnOnEquity),
