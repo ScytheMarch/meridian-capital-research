@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Meridian Capital Research mark">
+  <!--
+    Meridian Capital Research mark.
+    Inspired by the lucide BarChart2 glyph used in the dashboard sidebar:
+    three ascending bars on a dark surface with a single gold tip cap on
+    the tallest bar (a tiny callout to the firm's two-tone "MERIDIAN CAP"
+    wordmark, where "CAP" is rendered in gold).
+  -->
+  <rect width="64" height="64" rx="14" ry="14" fill="#0d1117" />
+
+  <!-- Brand-blue ascending bars -->
+  <g stroke="#5c7cfa" stroke-width="6" stroke-linecap="round" fill="none">
+    <line x1="18" y1="46" x2="18" y2="40" />
+    <line x1="32" y1="46" x2="32" y2="32" />
+    <line x1="46" y1="46" x2="46" y2="22" />
+  </g>
+
+  <!-- Gold accent on the tallest bar tip -->
+  <line
+    x1="46" y1="22" x2="46" y2="18"
+    stroke="#c8a951" stroke-width="6" stroke-linecap="round"
+  />
+
+  <!-- Subtle brand-blue baseline -->
+  <line
+    x1="13" y1="50" x2="51" y2="50"
+    stroke="#5c7cfa" stroke-width="2" stroke-linecap="round" opacity="0.55"
+  />
+</svg>

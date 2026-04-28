@@ -1,0 +1,601 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Meridian Capital Research — Global Styles
+   Tailwind v4 + Custom Design Tokens
+   Dark-first premium finance aesthetic
+───────────────────────────────────────────────────────────────────────────── */
+
+/* Google Fonts — must precede all other rules */
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+
+@import "tailwindcss";
+
+/* ── Tailwind v4 theme registration ──────────────────────────────────────── */
+@theme inline {
+  /* Brand (blue) */
+  --color-brand-50: #f0f4ff;
+  --color-brand-100: #dbe4ff;
+  --color-brand-200: #bac8ff;
+  --color-brand-300: #91a7ff;
+  --color-brand-400: #748ffc;
+  --color-brand-500: #5c7cfa;
+  --color-brand-600: #4c6ef5;
+  --color-brand-700: #4263eb;
+  --color-brand-800: #3b5bdb;
+  --color-brand-900: #364fc7;
+  --color-brand-950: #1e3a5f;
+
+  /* Gold (accent) */
+  --color-gold-50: #fff9e6;
+  --color-gold-100: #fff0bf;
+  --color-gold-200: #ffe699;
+  --color-gold-300: #ffd966;
+  --color-gold-400: #ffcc33;
+  --color-gold-500: #c8a951;
+  --color-gold-600: #b8963f;
+  --color-gold-700: #9a7b2f;
+  --color-gold-800: #7c6124;
+  --color-gold-900: #5e481a;
+
+  /* Surface (neutrals) */
+  --color-surface-50: #fafbfc;
+  --color-surface-100: #f1f3f5;
+  --color-surface-200: #e9ecef;
+  --color-surface-300: #dee2e6;
+  --color-surface-400: #ced4da;
+  --color-surface-500: #adb5bd;
+  --color-surface-600: #868e96;
+  --color-surface-700: #495057;
+  --color-surface-800: #343a40;
+  --color-surface-900: #212529;
+  --color-surface-950: #0d1117;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Custom font size */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
+
+  /* Animations */
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+  --animate-slide-down: slideDown 0.3s ease-out;
+  --animate-ticker: ticker 60s linear infinite;
+  --animate-pulse-slow: pulse 3s ease-in-out infinite;
+}
+
+/* ── CSS Custom Properties (semantic layer) ───────────────────────────────── */
+:root {
+  /* Core backgrounds */
+  --bg-base: #0d1117;
+  --bg-elevated: #111827;
+  --bg-overlay: #1a2233;
+  --bg-subtle: #0f172a;
+  --bg-panel: #161d2c;
+  --bg-input: #0d1117;
+
+  /* Borders */
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-brand: rgba(92, 124, 250, 0.4);
+
+  /* Text */
+  --text-primary: #f1f3f5;
+  --text-secondary: #adb5bd;
+  --text-muted: #6c757d;
+  --text-disabled: #495057;
+  --text-brand: #5c7cfa;
+  --text-gold: #c8a951;
+
+  /* Semantic colors */
+  --color-positive: #10b981;
+  --color-positive-subtle: rgba(16, 185, 129, 0.1);
+  --color-negative: #ef4444;
+  --color-negative-subtle: rgba(239, 68, 68, 0.1);
+  --color-warning: #f59e0b;
+  --color-warning-subtle: rgba(245, 158, 11, 0.1);
+  --color-info: #3b82f6;
+  --color-info-subtle: rgba(59, 130, 246, 0.1);
+
+  /* Glow effects */
+  --glow-brand: 0 0 20px rgba(92, 124, 250, 0.15);
+  --glow-gold: 0 0 20px rgba(200, 169, 81, 0.15);
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 64px;
+  --topbar-height: 56px;
+  --navbar-height: 72px;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light mode overrides */
+.light {
+  --bg-base: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-overlay: #f1f5f9;
+  --bg-subtle: #f0f4ff;
+  --bg-panel: #ffffff;
+  --bg-input: #ffffff;
+
+  --border-default: rgba(0, 0, 0, 0.08);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-strong: rgba(0, 0, 0, 0.15);
+  --border-brand: rgba(92, 124, 250, 0.4);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-disabled: #cbd5e1;
+  --text-brand: #4263eb;
+  --text-gold: #9a7b2f;
+}
+
+/* ── Base Reset & Global Styles ───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ── Selection ───────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(92, 124, 250, 0.25);
+  color: #f1f3f5;
+}
+
+/* ── Focus Styles ─────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgba(92, 124, 250, 0.7);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Keyframe Animations ──────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(92, 124, 250, 0.2); }
+  50%       { box-shadow: 0 0 20px rgba(92, 124, 250, 0.5); }
+}
+
+/* ── Utility Classes ──────────────────────────────────────────────────────── */
+
+/* Glass morphism panel */
+.glass {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-default);
+}
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Premium card glow */
+.card-glow {
+  box-shadow:
+    0 0 0 1px var(--border-default),
+    0 4px 24px rgba(0, 0, 0, 0.3);
+  transition: box-shadow var(--transition-base);
+}
+
+.card-glow:hover {
+  box-shadow:
+    0 0 0 1px var(--border-brand),
+    0 8px 32px rgba(92, 124, 250, 0.1),
+    0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Gradient text */
+.gradient-text-brand {
+  background: linear-gradient(135deg, #5c7cfa 0%, #91a7ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #c8a951 0%, #ffd966 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer loading state */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Ticker tape container — hides overflow */
+.ticker-container {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+/* Monospace numeric figures */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sidebar transition */
+.sidebar-transition {
+  transition: width var(--transition-base), transform var(--transition-base);
+}
+
+/* Dashboard main content offset */
+.dashboard-content {
+  transition: padding-left var(--transition-base);
+}
+
+/* Positive / negative change badges */
+.change-positive {
+  color: var(--color-positive);
+  background: var(--color-positive-subtle);
+}
+
+.change-negative {
+  color: var(--color-negative);
+  background: var(--color-negative-subtle);
+}
+
+/* ── Typography Utilities ─────────────────────────────────────────────────── */
+.text-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+/* Truncate with fade */
+.truncate-fade {
+  overflow: hidden;
+  position: relative;
+}
+
+.truncate-fade::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 3rem;
+  height: 100%;
+  background: linear-gradient(to right, transparent, var(--bg-base));
+}
+
+/* ── Hero gradient background ─────────────────────────────────────────────── */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(92, 124, 250, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 50%, rgba(200, 169, 81, 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, #0d1117 0%, #111827 50%, #0d1117 100%);
+}
+
+/* ── Divider with label ───────────────────────────────────────────────────── */
+.divider-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.divider-label::before,
+.divider-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-default);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Print Styles — Research Report PDF Export
+   Triggered when user clicks "Download PDF" / uses Ctrl+P on
+   a research report. Re-formats the dark-mode screen view into
+   a clean, black-on-white document with firm branding.
+   ────────────────────────────────────────────────────────────── */
+
+/* Print-only elements are hidden on screen by default. */
+.print-only {
+  display: none;
+}
+
+@media print {
+  /* Page setup: letter, reasonable margins for headers/footers */
+  @page {
+    size: letter;
+    margin: 0.75in 0.65in 0.85in 0.65in;
+  }
+
+  /* Hide non-essential chrome — nav, floating buttons, related, footer */
+  .print\:hidden,
+  nav,
+  header.site-header,
+  footer.site-footer {
+    display: none !important;
+  }
+
+  /* Show print-only branding header/footer */
+  .print-only {
+    display: block !important;
+  }
+
+  /* Reset colors to high-contrast for print economy */
+  html,
+  body,
+  .print-surface {
+    background: #ffffff !important;
+    color: #0b1220 !important;
+  }
+
+  /* Typography: denser, print-legible */
+  body {
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #0b1220 !important;
+    page-break-after: avoid;
+  }
+
+  h1 {
+    font-size: 22pt !important;
+    line-height: 1.15 !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  h2 {
+    font-size: 14pt !important;
+  }
+
+  h3 {
+    font-size: 12pt !important;
+  }
+
+  /* Convert all surface-* text shades to near-black for contrast */
+  .text-surface-50,
+  .text-surface-100,
+  .text-surface-200,
+  .text-surface-300,
+  .text-surface-400,
+  .text-surface-500,
+  .text-surface-600,
+  .text-surface-700,
+  .text-white {
+    color: #0b1220 !important;
+  }
+
+  /* Gold accents stay, but darken for print */
+  .text-gold-300,
+  .text-gold-400 {
+    color: #8b6d16 !important;
+  }
+
+  /* Backgrounds: strip all dark fills */
+  [class*="bg-surface-"],
+  [class*="bg-gold-"],
+  [class*="bg-emerald-"],
+  [class*="bg-red-"],
+  [class*="bg-amber-"],
+  [class*="bg-brand-"],
+  [class*="bg-purple-"],
+  [class*="bg-white"] {
+    background: transparent !important;
+  }
+
+  /* Borders → light grey */
+  [class*="border-surface-"],
+  [class*="border-gold-"],
+  [class*="border-white"],
+  [class*="border-emerald-"],
+  [class*="border-red-"] {
+    border-color: #d0d7de !important;
+  }
+
+  /* Links — blue for print legibility */
+  a {
+    color: #1e3a8a !important;
+    text-decoration: none !important;
+  }
+
+  /* Keep risk callouts distinguishable via a left border */
+  .bg-red-500\/5 {
+    border-left: 3px solid #dc2626 !important;
+    padding-left: 0.75rem !important;
+  }
+
+  .bg-emerald-500\/5 {
+    border-left: 3px solid #059669 !important;
+    padding-left: 0.75rem !important;
+  }
+
+  /* Gold executive summary callout: thicker left border */
+  .border-gold-500\/20 {
+    border: 1px solid #d0d7de !important;
+    border-left: 3px solid #b08d1f !important;
+    background: #fffbf0 !important;
+  }
+
+  /* Avoid awkward page breaks inside logical blocks */
+  article,
+  section,
+  p,
+  li,
+  .rounded-xl,
+  .rounded-2xl {
+    page-break-inside: avoid;
+  }
+
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  /* Print header band — firm logo / report identifier */
+  .pdf-report-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8pt;
+    margin-bottom: 16pt;
+    border-bottom: 2pt solid #b08d1f;
+  }
+
+  .pdf-report-header .brand {
+    font-family: "Times New Roman", Times, serif;
+    font-weight: 700;
+    font-size: 14pt;
+    letter-spacing: 0.04em;
+    color: #0b1220 !important;
+  }
+
+  .pdf-report-header .brand .accent {
+    color: #b08d1f !important;
+  }
+
+  .pdf-report-header .meta {
+    font-size: 8pt;
+    color: #4b5563 !important;
+  }
+
+  /* Print footer band — disclaimer + page info */
+  .pdf-report-footer {
+    display: block !important;
+    margin-top: 20pt;
+    padding-top: 10pt;
+    border-top: 1pt solid #b08d1f;
+    font-size: 7.5pt;
+    color: #4b5563 !important;
+    line-height: 1.45;
+  }
+
+  .pdf-report-footer .firm-line {
+    font-weight: 700;
+    color: #0b1220 !important;
+    letter-spacing: 0.05em;
+  }
+
+  /* Strip animations/blur filters that don't render */
+  * {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}

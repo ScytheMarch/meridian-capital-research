@@ -1,0 +1,29 @@
+# Convenience wrapper around the Dockerfile so a fresh checkout boots with
+# `docker compose up --build`. No external services — the dashboard is a
+# stand-alone Next.js app; all data is fetched at request time from FRED,
+# Yahoo Finance, and SEC EDGAR.
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        # Pulled into the build via ARG so static pages can render against
+        # FRED at build time. At run time, env_file below overrides.
+        FRED_API_KEY: ${FRED_API_KEY:-}
+        NEXT_PUBLIC_USE_LIVE_DATA: ${NEXT_PUBLIC_USE_LIVE_DATA:-1}
+    image: meridian-dashboard:latest
+    container_name: meridian-dashboard
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    restart: unless-stopped
+    healthcheck:
+      # Treasury status route is a cheap liveness check — returns 200 even
+      # when upstream FRED is degraded.
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/treasury/status > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

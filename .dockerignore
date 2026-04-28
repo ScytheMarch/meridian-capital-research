@@ -1,0 +1,41 @@
+# Anything irrelevant to the production build — keeps the build context small
+# and avoids leaking secrets into the image.
+
+# Build & dependency artifacts
+node_modules
+.next
+out
+dist
+
+# VCS
+.git
+.gitignore
+
+# Editor / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Local env (overridden at run time via --env-file or compose env_file)
+.env*.local
+
+# Claude/agent artifacts
+.claude
+.codex
+AGENTS.md
+CLAUDE.md
+
+# Docs / one-off scripts
+*.md
+!README.md
+GP-1.txt
+
+# Test output
+coverage
+.vitest
+
+# Docker meta
+Dockerfile
+docker-compose*.yml
+.dockerignore

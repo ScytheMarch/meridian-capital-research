@@ -1,0 +1,528 @@
+              Securities Analysis and Portfolio Management
+
+                                                 Group Project
+
+Your team is starting an equity research and financial analytics firm from scratch. You will build a
+website that tells the world about your firm and has a finance dashboard that does real analytical
+work. The dashboard should function like your own version of Yahoo Finance or Bloomberg--
+pulling live data, running real calculations, and presenting everything in a clean, usable interface.
+This document describes things your team could build. Not all of it is required. Think of this as a
+menu of possibilities. The more you build, the more you learn, and the stronger your project will
+be.
+
+Part 1: The Website
+
+The website is the public face of your firm. When someone visits the URL, they should immediately
+understand who you are, what you do, and why they should care. Below are the pages and features
+you could include.
+
+Home Page
+
+The home page is your first impression. Things you could include:
+
+    · Your firm's name and logo. Even a simple text-based wordmark works fine.
+    · A tagline that captures your philosophy in one sentence.
+    · A mission statement--two or three sentences explaining what your firm does.
+    · A hero section at the top of the page with a market-themed image, gradient, or animation.
+    · A navigation bar that links to every other page on the site.
+    · A prominent button or link that takes users to the dashboard (something like "Launch Dash-
+
+       board" or "Explore Our Analytics").
+    · A summary of recent market commentary or blog posts.
+    · Testimonials or client quotes (these can be fictional for the project).
+    · A ticker tape or scrolling banner showing live index prices.
+    · A brief "Why Choose Us" section highlighting your team's strengths.
+
+                                                                1
+About Us / Team Page
+
+This page introduces your team. Possible content:
+
+    · A professional headshot or avatar for each team member.
+    · Each person's name, title within the firm, and a short bio (3­4 sentences) describing their
+
+       background, expertise, and what they bring to the team.
+    · LinkedIn links, academic credentials, or relevant coursework.
+    · A section on team culture: how your team collaborates, makes decisions, and resolves dis-
+
+       agreements.
+
+Investment Philosophy Page
+
+This is the intellectual heart of your website. You could include:
+
+    · A 300­500 word essay explaining your investment approach. Are you value investors? Growth-
+       oriented? Quantitative? ESG-focused? Some combination?
+
+    · A description of the asset classes you cover: US equities, international stocks, corporate
+       bonds, Treasuries, ETFs, specific sectors.
+
+    · Your research process: how you source ideas, what screens you run, what fundamental and
+       technical signals you look for.
+
+    · Your risk management philosophy: how you think about position sizing, diversification, and
+       downside protection.
+
+    · Your benchmark: what index you compare performance against, and your view on active vs.
+       passive investing.
+
+    · A diagram or flowchart illustrating your research process from idea generation to final rec-
+       ommendation.
+
+    · Historical examples or case studies showing how your philosophy would have performed in
+       past market conditions.
+
+Market Commentary / Blog
+
+This page shows that your team can analyze real-world events. Possible content:
+
+                                                                2
+    · Original blog posts written by team members. Aim for at least three, each 200­400 words.
+    · Each post should have an author name and publication date.
+    · Topics you could write about:
+
+          ­ A reaction to a Federal Reserve interest rate decision and what it means for bond prices.
+          ­ An analysis of a recent earnings report from a major company (Apple, NVIDIA, JP-
+
+              Morgan, Tesla, etc.).
+          ­ A sector outlook ("Why We're Bullish on Healthcare" or "Is the AI Trade Overcrowded?").
+          ­ Commentary on inflation data, jobs reports, or GDP releases.
+          ­ An analysis of the current yield curve shape and what it signals about recession risk.
+          ­ A comparison of two stocks in the same industry.
+          ­ A post-mortem on a trade that went wrong and what you learned.
+          ­ A reading list or resource guide for aspiring analysts.
+    · Categories or tags for each post (e.g., Macro, Earnings, Fixed Income, Sector Analysis).
+
+Research Reports Page
+
+You could include a page that hosts downloadable research reports:
+
+    · A one-page equity research note on a specific company, formatted like a real sell-side report
+       (buy/sell/hold rating, price target, key thesis, financial summary table, risks).
+
+    · A fixed income research piece analyzing current Treasury yields and recommending a bond
+       portfolio positioning.
+
+    · A macro strategy note discussing how current economic conditions affect your portfolio allo-
+       cation.
+
+    · PDF downloads formatted with your firm's branding.
+
+Contact / Disclaimer Page
+
+    · A contact form (Formspree, Netlify Forms, or similar) or a mailto link.
+    · A legal disclaimer stating that all content is for educational and informational purposes only
+
+       and does not constitute investment advice.
+    · Your firm's "mailing address" (can be your university address for the project).
+
+                                                                3
+    · Links to your GitHub repository and any social media profiles.
+    · A FAQ section answering common questions about your firm and methodology.
+
+Part 2: The Finance Dashboard
+
+The dashboard is the analytical engine of your firm. It is where raw data becomes insight. Below
+is a comprehensive list of modules and features you could build. The more modules you complete
+and the more polished they are, the stronger your project.
+
+Stock Screener
+
+A tool that lets users filter the equity universe to find stocks that match specific criteria. Things
+you could include:
+
+    · Filter by market capitalization (micro, small, mid, large, mega cap).
+    · Filter by P/E ratio--allow users to set a range (e.g., 5 to 15).
+    · Filter by dividend yield, with a minimum threshold slider.
+    · Filter by sector and industry (dropdown or multi-select).
+    · Filter by 52-week price performance (e.g., stocks up more than 20%).
+    · Filter by revenue growth (year-over-year).
+    · Filter by profitability: ROE, ROA, net margin.
+    · Filter by leverage: debt-to-equity ratio, interest coverage.
+    · Filter by beta (volatility relative to the market).
+    · Display results in a sortable, paginated table with columns for ticker, name, price, market
+
+       cap, P/E, P/B, dividend yield, 52-week change, sector, and volume.
+    · Clicking any ticker takes the user to a detailed company profile.
+    · Save a screen as a "watchlist" that the user can return to.
+    · Export results to CSV.
+    · Pre-built screens: "Value Stocks," "High Dividend," "Growth Leaders," "Momentum Picks."
+
+                                                                4
+Company Profile and Fundamentals
+
+When a user clicks on a stock, show them everything they need to know. Possible sections:
+
+    · Company header: name, ticker, exchange, sector, industry, current price with daily dollar
+       and percentage change, market cap.
+
+    · Company description: a paragraph about what the company does.
+    · Key valuation ratios: P/E (trailing and forward), P/B, P/S, EV/EBITDA, EV/Revenue,
+
+       PEG ratio.
+    · Profitability metrics: ROE, ROA, net profit margin, operating margin, gross margin.
+    · Leverage and liquidity: debt-to-equity, current ratio, quick ratio, interest coverage.
+    · Income statement summary: revenue, COGS, gross profit, operating income, EBITDA, net
+
+       income, diluted EPS--for the TTM and the last 3­5 fiscal years.
+    · Balance sheet: total assets, total liabilities, shareholders' equity, cash and equivalents, long-
+
+       term debt, total debt.
+    · Cash flow statement: operating cash flow, capital expenditures, free cash flow, dividends paid.
+    · Interactive stock price chart with time horizon buttons: 1D, 1W, 1M, 3M, 6M, YTD, 1Y, 3Y,
+
+       5Y, MAX.
+    · OHLC (open, high, low, close) data on hover.
+    · Candlestick chart option in addition to line chart.
+    · Dividend history: dates, amounts, yield over time.
+    · Insider trading activity: recent buys and sells by executives.
+    · Institutional ownership: top holders and percentage of shares held.
+    · Analyst consensus: buy/hold/sell ratings, average price target, number of analysts.
+    · Earnings history: actual vs. estimated EPS for the last 4­8 quarters with surprise percentage.
+    · Competitor comparison: a quick table showing how this company stacks up against 3­5 peers
+
+       on key metrics.
+    · SEC filings: links to recent 10-K, 10-Q, 8-K filings on EDGAR.
+    · News feed specific to this company.
+
+                                                                5
+Technical Analysis Charting
+
+An interactive charting tool with overlays and indicators. Things you could build:
+
+    · Simple Moving Average (SMA) with configurable lookback (20, 50, 100, 200 days).
+    · Exponential Moving Average (EMA) with the same configurable windows.
+    · Relative Strength Index (RSI)--14-day default, displayed as a sub-chart with overbought (70)
+
+       and oversold (30) reference lines.
+    · Bollinger Bands: 20-day SMA ± 2 standard deviations.
+    · MACD: 12-day EMA minus 26-day EMA, with a 9-day signal line and histogram.
+    · Stochastic Oscillator (%K and %D lines).
+    · Average True Range (ATR) for volatility measurement.
+    · On-Balance Volume (OBV).
+    · Volume Weighted Average Price (VWAP).
+    · Fibonacci retracement levels drawn between user-selected high and low points.
+    · Volume bars beneath the price chart, color-coded green (up day) and red (down day).
+    · Toggle controls letting users turn each indicator on and off independently.
+    · Drawing tools: trendlines, horizontal support/resistance lines, channels.
+    · Chart type selection: line, candlestick, bar, area, Heikin-Ashi.
+    · Multiple timeframes: 1-minute, 5-minute, 15-minute, hourly, daily, weekly, monthly.
+    · Comparison mode: overlay two or more tickers on the same chart (normalized to percentage
+
+       returns).
+    · Fullscreen chart mode.
+    · Screenshot or export chart as image.
+
+                                                                6
+Portfolio Tracker
+
+A tool for building and monitoring a hypothetical portfolio. Features you could include:
+
+    · Add holdings by entering ticker, number of shares, and purchase price.
+    · Edit or remove existing holdings.
+    · Holdings table showing: ticker, company name, shares, average cost, current price, market
+
+       value, gain/loss in dollars, gain/loss in percent, portfolio weight.
+    · Portfolio summary: total market value, total cost basis, total return (dollar and percent),
+
+       daily change.
+    · Sector allocation pie chart or donut chart.
+    · Geographic allocation breakdown (if holding international stocks or ADRs).
+    · Performance chart comparing your portfolio's cumulative return against S&P 500 (or another
+
+       benchmark).
+    · Risk metrics: portfolio beta, standard deviation of returns, Sharpe ratio, Sortino ratio, max-
+
+       imum drawdown.
+    · Correlation matrix showing how your holdings move relative to each other.
+    · Dividend income tracker: expected annual dividend income from the portfolio.
+    · Transaction history log: date, action (buy/sell), ticker, shares, price.
+    · Multiple portfolios: let users create and switch between different portfolios (e.g., "Aggressive
+
+       Growth" vs. "Income").
+    · Rebalancing tool: show current weights vs. target weights and suggest trades to rebalance.
+    · Data persistence so the portfolio survives browser restarts (localStorage, Firebase, Supabase,
+
+       etc.).
+    · Export portfolio to CSV or PDF.
+    · Tax lot tracking: FIFO, LIFO, specific identification for cost basis.
+
+Bond Valuation and Fixed Income Tools
+
+This is the module most directly connected to our course. Every tool here uses formulas we cover
+in lecture. The more of these you implement--and the more correctly they work--the stronger
+your project.
+
+                                                                7
+Bond Price Calculator
+
+Given a coupon rate, face value, number of periods to maturity, payment frequency, and yield-to-
+maturity, compute the bond's price:
+
+                           T    C     F
+
+                           P = (1 + y)t + (1 + y)T
+                           t=1
+
+Things you could display:
+
+· The computed bond price.
+· A table showing the present value of each individual cash flow.
+· A cash flow timeline diagram.
+· Whether the bond is trading at a premium, par, or discount, and why.
+· How the price changes as you vary the YTM (a price-yield curve).
+· Support for both annual and semi-annual coupon payments.
+· Accrued interest calculation for bonds between coupon dates.
+· Clean price vs. dirty price display.
+
+Yield-to-Maturity Solver
+
+Given a bond's market price, coupon rate, face value, and maturity, solve for the YTM. Since the
+equation cannot be solved algebraically, you need a numerical method:
+
+    · Bisection method (simple, always converges).
+    · Newton­Raphson method (faster, needs the derivative).
+    · Brent's method (robust and efficient).
+    · Display the solved YTM, the number of iterations, and a verification that plugging the YTM
+
+       back into the pricing formula reproduces the input price.
+    · Show a convergence plot: YTM estimate vs. iteration number.
+    · Allow users to choose which numerical method to use and compare convergence speed.
+
+                                   8
+Spot Rate Bootstrapper
+
+Given a set of coupon bond prices and maturities, extract the zero-coupon spot rate curve using
+bootstrapping:
+
+                                                          1/n
+
+                                                          
+
+                                         C +F             
+
+                           sn  =         n-1               -1
+                                                          
+                                                          
+                                                   C
+
+                                   Pn - t=1 (1 + st)t 
+
+Things you could include:
+
+· Let users input their own bond data (coupon, maturity, price) in a table.
+· Pre-loaded example data sets for quick demonstrations.
+· Pull live Treasury data from FRED and bootstrap from real market prices.
+· Display the extracted spot rates in a table.
+· Plot the spot rate curve.
+· Show the step-by-step bootstrapping calculation for each maturity so users can follow along.
+· Discount factor table: show (1 + st)-t for each maturity.
+
+Forward Rate Calculator
+
+Using bootstrapped spot rates, compute one-period forward rates:
+
+                                  ft  =  (1 +   st+1)t+1  -  1
+                                            (1  + st)t
+
+Features:
+
+· Display forward rates in a table alongside corresponding spot rates.
+· Plot both curves on the same chart for visual comparison.
+· Multi-period forward rates: compute f (t1, t2) for arbitrary start and end periods.
+· Explain what the forward rate means economically--the implied future borrowing/lending
+
+   rate.
+· Show the arbitrage argument: demonstrate numerically that the two investment strategies
+
+   (long-term vs. rolled short-term) produce identical payoffs when forward rates are used.
+
+                                                9
+Duration and Convexity Calculator
+
+For a user-specified bond, compute:
+
+Macaulay Duration:
+
+                                                1  T     t · CFt
+                                     DMac = P            (1 + y)t
+                                                   t=1
+
+Modified Duration:                                     DMac
+                                                       1+y
+                                     DMod          =
+
+Dollar Duration:
+
+                                     D$ = DMod × P
+
+Convexity:
+
+                                               1   T     t(t + 1) · CFt
+                             Convexity =                   (1 + y)t+2
+                                                   t=1
+                                              P
+
+Duration-Convexity Price Approximation:
+
+                         P    -DMod · y +             1  · Convexity · (y)2
+                          P                           2
+
+Things you could build:
+
+· Compute and display all five measures above.
+
+· Let the user specify a yield change y and show the estimated price change vs. the actual
+   price change (from repricing the bond).
+
+· A table comparing duration-only approximation vs. duration-plus-convexity approximation
+   vs. exact repricing for several yield shifts (±50, ±100, ±200, ±300 basis points).
+
+· A chart showing the price-yield curve with the duration tangent line and the convexity ad-
+   justment.
+
+· Sensitivity analysis: how duration and convexity change as coupon rate, maturity, or yield
+   changes.
+
+· Compare duration across multiple bonds side by side.
+
+· Effective duration for bonds with embedded options (using numerical approximation: shift
+   the yield up and down by a small amount and compute the average price change).
+
+                                                   10
+Yield Curve Visualizer
+
+An interactive chart showing multiple curves together:
+
+    · Plot the spot rate curve (from bootstrapping).
+    · Plot the YTM/par yield curve (from observed coupon bond yields).
+    · Plot the forward rate curve (computed from spot rates).
+    · Display all three on a single chart with a legend and toggle controls.
+    · Let users input custom spot rates or bond data.
+    · Pull live Treasury yield data from FRED or the U.S. Treasury website.
+    · Show historical yield curves: let users select a date and see the curve on that day.
+    · Animate the yield curve over time (a "yield curve movie" showing how the curve has shifted
+
+       over the past year).
+    · Highlight the 10Y­2Y spread and annotate periods of inversion.
+    · Zoom into specific maturity ranges.
+    · Hover tooltips showing exact values.
+    · Export the chart as an image or PDF.
+
+Market Overview and News Feed
+
+A dashboard landing page showing a snapshot of the markets. Things you could display:
+
+    · Major US indices: S&P 500, Dow Jones, NASDAQ, Russell 2000--current value and daily
+       change (color-coded green/red).
+
+    · International indices: FTSE 100, Nikkei 225, DAX, Hang Seng.
+    · Treasury yields: 1M, 3M, 6M, 1Y, 2Y, 3Y, 5Y, 7Y, 10Y, 20Y, 30Y.
+    · The 10Y­2Y spread displayed prominently (widely watched recession indicator).
+    · A mini yield curve chart updated with current Treasury data.
+    · Commodity prices: gold, silver, crude oil (WTI and Brent), natural gas, copper.
+    · Forex rates: EUR/USD, GBP/USD, USD/JPY, USD/CHF.
+
+                                                               11
+· Cryptocurrency: BTC/USD, ETH/USD.
+· VIX (CBOE Volatility Index)--the "fear gauge."
+· Fear and Greed Index or a sentiment indicator.
+· Financial news feed: 10­15 recent headlines from a news API (NewsAPI, Finnhub, Alpha
+
+   Vantage) with source, timestamp, and link to full article.
+· Economic calendar: upcoming Fed meetings, CPI releases, jobs reports, GDP announcements,
+
+   earnings dates.
+· Market heat map: a treemap visualization showing sector performance (similar to finviz.com).
+· Top gainers and losers of the day.
+· Most active stocks by volume.
+· Pre-market and after-hours movers (if API data is available).
+· Auto-refresh: data updates every 30­60 seconds during market hours.
+
+DCF Valuation Model
+
+A discounted cash flow calculator:
+
+· User inputs: current revenue, revenue growth rate (for each of the next 5­10 years), operat-
+   ing margin, tax rate, depreciation and amortization, capital expenditure, change in working
+   capital.
+
+· WACC calculator: cost of equity (via CAPM: risk-free rate + beta × equity risk premium),
+   cost of debt (after-tax), capital structure weights.
+
+·  Terminal value:  perpetuity  growth  method  (   F  CFT +1   )  or exit multiple method.
+                                                   W   AC C -g
+
+· Output: projected free cash flows for each year, present value of each cash flow, enterprise
+   value, minus net debt, equity value, divided by shares outstanding = intrinsic value per share.
+
+· Sensitivity table: intrinsic value across a range of WACC and terminal growth rate assump-
+   tions.
+
+· Football field chart: a horizontal bar chart showing the range of valuations from different
+   methods (DCF, comps, precedent transactions).
+
+· Scenario analysis: bull case, base case, bear case with different growth assumptions.
+
+                                        12
+Comparable Company Analysis
+
+    · Given a target company, automatically identify 5­10 peers in the same sector or industry.
+    · Display a comparison table: P/E, EV/EBITDA, EV/Revenue, P/B, P/S, dividend yield,
+
+       ROE, revenue growth, margins.
+    · Highlight where the target company falls relative to the peer group median and mean.
+    · Implied valuation: apply the peer median multiple to the target company's fundamentals to
+
+       estimate what the stock "should" be worth.
+    · Scatter plots: P/E vs. growth, EV/EBITDA vs. margin, showing where each peer sits.
+
+Monte Carlo Simulation
+
+    · Simulate 10,000 (or more) portfolio return paths using historical mean return and volatility.
+    · Assume geometric Brownian motion or use bootstrap resampling of historical daily returns.
+    · Display the distribution of terminal portfolio values as a histogram.
+    · Report percentile outcomes: 5th, 10th, 25th, 50th, 75th, 90th, 95th.
+    · Value at Risk (VaR): the loss that is exceeded only 5% (or 1%) of the time.
+    · Conditional VaR (Expected Shortfall): the average loss in the worst 5% of scenarios.
+    · Let users adjust: initial investment, time horizon, expected return, volatility.
+    · Visualize the fan of simulated paths over time.
+    · Probability of reaching a target value (e.g., "What is the probability my $100,000 portfolio
+
+       is worth at least $150,000 in 5 years?").
+
+Earnings Calendar and Estimates
+
+    · Show upcoming earnings announcement dates for watchlist companies.
+    · Display consensus EPS estimates (mean, high, low, number of analysts).
+    · Historical earnings surprises: actual vs. estimated for the last 4­8 quarters.
+    · Earnings reaction: stock price change on the day after each earnings release.
+    · Revenue estimates alongside EPS estimates.
+    · A calendar view showing all upcoming earnings in a given week.
+
+                                                               13
+Options Data (if ambitious)
+
+    · Display the options chain for a given stock: calls and puts by expiration date and strike price.
+    · Show bid, ask, last price, volume, open interest, and implied volatility for each contract.
+    · Implied volatility surface: a 3D chart with strike on one axis, expiration on another, and IV
+
+       on the vertical axis.
+    · Simple Black-Scholes calculator: given stock price, strike, time to expiration, risk-free rate,
+
+       and volatility, compute the theoretical call and put price and the Greeks (delta, gamma,
+       theta, vega, rho).
+    · Put-call parity checker: verify that C - P = S - Ke-rT holds (approximately) for observed
+       option prices.
+    · Payoff diagrams for common strategies: covered call, protective put, straddle, strangle, bull
+       spread, bear spread, iron condor.
+
+User Authentication and Personalization
+
+    · User accounts via Firebase Auth, Supabase Auth, or Auth0.
+    · Login, signup, password reset.
+    · Save watchlists, portfolios, and screener settings to the user's account.
+    · User preferences: default benchmark, preferred chart type, dark/light mode.
+
+                                                               14
+
